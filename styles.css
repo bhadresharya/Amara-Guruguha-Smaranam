@@ -317,13 +317,15 @@ body { background: var(--paper); }
 .artist-grid { border-top: 1px solid #cba77b; }
 .artist-profile {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
+  grid-template-columns: 145px minmax(0, 1fr);
   align-items: start;
   gap: clamp(1.25rem, 3vw, 2.5rem);
   padding-block: clamp(1.25rem, 2.5vw, 1.875rem);
   border-bottom: 1px solid #cba77b;
 }
 .artist-frame {
+  width: 145px;
+  height: 181.25px;
   aspect-ratio: 4 / 5;
   border: 1px solid #dfc49e;
   border-radius: 8px;
@@ -339,6 +341,13 @@ body { background: var(--paper); }
 }
 .artist-profile h3 { font: 500 clamp(1.25rem, 2.2vw, 1.9rem)/1.2 var(--serif); margin: 0; }
 .artist-bio { margin: .7rem 0 0; line-height: 1.65; }
+
+@media (max-width: 760px) {
+  .artist-profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
 .portrait-credit { padding: 0 0 26px; font-size: .73rem; color: #e6c8c2; }
 .portrait-credit a { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -406,8 +415,6 @@ body { background: var(--paper); }
   .tiruvarur-photo { height: 420px; box-shadow: 10px 10px 0 rgba(142,52,73,.14); }
   .shloka { margin-top: 38px; }
   .artist-profile {
-    grid-template-columns: clamp(80px, 24vw, 112px) minmax(0, 1fr);
-    gap: .875rem;
     padding-block: 1rem;
   }
 }
@@ -682,3 +689,10 @@ body { background: var(--paper); }
 }
 .registration-place-link:hover { color: #481f36; }
 .registration-place-link:focus-visible { outline: 2px solid #aa7636; outline-offset: 3px; }
+
+.programme .programme-name {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.08em;
+}
