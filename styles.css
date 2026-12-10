@@ -695,15 +695,19 @@ body { background: var(--paper); }
 .participate-grid { align-items: start; }
 .info-list .participation-venue { margin-bottom: .5rem; color: var(--ink); }
 .registration-place-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 48px;
   margin-top: .45rem;
-  color: var(--red);
+  padding: .65rem 1.25rem;
+  border-radius: 6px;
+  background: #70263e;
+  color: #fff8ed;
+  font-size: 1.05rem;
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: #aa7636;
-  text-underline-offset: .2em;
 }
-.registration-place-link:hover { color: #481f36; }
+.registration-place-link:hover { background: #481f36; }
 .registration-place-link:focus-visible { outline: 2px solid #aa7636; outline-offset: 3px; }
 
 .programme .programme-name {
@@ -729,3 +733,218 @@ body { background: var(--paper); }
 }
 
 .programme .schedule-row .programme-participant { margin-top: .375rem; }
+
+@font-face {
+  font-family: "Noto Serif Devanagari";
+  src: url("assets/noto-serif-devanagari.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+.verse-yati { background: #fff8ed; color: var(--ink); }
+.verse-yati header, .verse-yati h3, .yati-verse { text-align: center; }
+.verse-yati h2 { margin-bottom: .65rem; }
+.verse-yati h2 em, .verse-yati header p { color: var(--red); }
+
+.verse-yati h3 {
+  margin: 2rem 0 1rem;
+  font: 500 clamp(1.5rem, 3vw, 2.1rem)/1.2 var(--serif);
+}
+
+.yati-frame {
+  padding: clamp(.4rem, 1vw, .8rem);
+  background: #642437;
+}
+
+.yati-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: clamp(.8rem, 1.8vw, 1.5rem);
+  padding: clamp(.8rem, 2vw, 1.75rem);
+  border: 1px solid #b9935f;
+  background: #fff5e5;
+}
+
+.yati-verse {
+  padding: clamp(.65rem, 1.6vw, 1.35rem);
+  border: 1px solid #d4b687;
+  background: #fffbf3;
+  color: #642437;
+}
+
+.verse-yati-stanza {
+  font: 500 clamp(1.125rem, 1.72vw, 1.5rem)/1.8 "Noto Serif Devanagari", serif;
+  overflow-wrap: anywhere;
+}
+
+.verse-yati-stanza p { margin: 0; }
+
+.yati-sequence {
+  font: 400 clamp(.95rem, 1.3vw, 1.125rem)/1.65 var(--serif);
+}
+
+.yati-sequence ol { list-style: none; margin: 0; padding: 0; overflow-wrap: anywhere; }
+.yati-sequence-first { align-self: start; text-align: left; }
+.yati-sequence-second { align-self: end; text-align: right; }
+
+@media (max-width: 800px) {
+  .yati-panel { grid-template-columns: minmax(0, 1fr); }
+}
+
+.commemoration {
+  background: #fff8ed;
+  border-block: 1px solid var(--line);
+}
+
+.commemoration-copy { max-width: 78ch; }
+.commemoration-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.commemoration-intro h2 {
+  font-size: clamp(1.9rem, 3.15vw, 3.25rem);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.commemoration-intro p { margin: 0; }
+
+@media (max-width: 760px) {
+  .commemoration-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+.commemoration-event { border-top: 1px solid var(--line); padding-top: 2rem; }
+.commemoration-event + .commemoration-event { margin-top: 2.5rem; }
+
+.commemoration h3,
+.composer-detail-title {
+  font: 500 clamp(1.5rem, 3vw, 2.15rem)/1.2 var(--serif);
+  margin-bottom: .8rem;
+}
+
+.commemoration h3, .commemoration-subtitle { color: var(--red); }
+
+@media (min-width: 761px) {
+  .commemoration-coin > h3 { white-space: nowrap; }
+}
+
+.commemoration h4 { margin: 1.5rem 0 .85rem; }
+
+.commemoration-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1.5rem;
+}
+
+.commemoration-gallery figure { margin: 0; }
+.commemoration-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.commemoration-gallery figcaption { margin-top: .65rem; }
+.composer-detail-title { color: var(--gold); margin-top: 2rem; }
+
+.verse-yati-context {
+  max-width: 65ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.commemoration-coin > p:last-child,
+.commemoration-initiative > p:last-child {
+  margin-bottom: 0;
+}
+
+.commemoration-initiative .commemoration-subtitle {
+  font: 500 clamp(1.1rem, 2vw, 1.4rem)/1.4 var(--serif);
+}
+
+#composer .composer-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 5rem);
+  color: #f2eee3;
+}
+
+#composer .composer-portrait {
+  display: block;
+  width: min(100%, 250px);
+  height: auto;
+  justify-self: center;
+  filter: drop-shadow(0 18px 26px rgba(5, 48, 43, .28));
+}
+
+#composer .composer-intro p {
+  max-width: 64ch;
+  font-size: 1.12rem;
+  line-height: 1.7;
+}
+
+#composer .composer-intro p:last-child { margin-bottom: 0; }
+
+#composer .composer-biography {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid rgba(255, 213, 117, .4);
+  color: #f2eee3;
+}
+
+#composer .composer-biography > p { line-height: 1.75; }
+
+@media (max-width: 760px) {
+  #composer .composer-intro { grid-template-columns: minmax(0, 1fr); }
+  #composer .composer-portrait { width: min(70%, 220px); }
+}
+
+.coin-release-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.coin-release-gallery img {
+  height: clamp(12rem, 26vw, 21rem);
+  object-fit: contain;
+  border: 0;
+}
+
+@media (min-width: 761px) {
+  .coin-release-gallery figure:last-child { container-type: inline-size; }
+
+  .coin-release-gallery figure:last-child img {
+    height: auto;
+    /* Keep the coin photo centred at its original position in the row. */
+    margin-top: max(0px, calc((clamp(12rem, 26vw, 21rem) - 100cqw * 653 / 1354) / 2));
+  }
+}
+
+.coin-release-gallery figcaption {
+  font-size: .95rem;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .coin-release-gallery { grid-template-columns: minmax(0, 1fr); }
+  .coin-release-gallery img { height: auto; }
+}
+
+.coin-release-video {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.coin-release-video video {
+  display: block;
+  width: min(100%, 56rem);
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  border-radius: 8px;
+  object-fit: contain;
+}
