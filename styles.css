@@ -425,22 +425,8 @@ body { background: var(--paper); }
 }
 
 /* Revised conference identity and portrait-led sections. */
-.brand-text { font-size: 1.05rem; letter-spacing: 0; }
-.brand .brand-mark {
-  display: block;
-  flex: 0 0 auto;
-  width: clamp(38px, 4vw, 48px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  overflow: hidden;
-}
-.brand-mark img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.42);
-}
+.brand-text { font-size: 1.05rem; line-height: 1.15; letter-spacing: 0; }
+.brand-text small { margin-top: 4px; }
 .hero-inner { grid-template-columns: 1.1fr .9fr; }
 .hero .hero-art {
   width: 100%;
@@ -584,43 +570,66 @@ body { background: var(--paper); }
 .footer-explore a { width: fit-content; font-size: clamp(1rem, 1.8vw, 1.6rem); margin-bottom: .65rem; }
 .footer-explore a:last-child { margin-bottom: 0; }
 .footer-associations { border-top: 1px solid #936e80; padding-block: clamp(1.6rem, 3vw, 2.75rem); text-align: center; }
-.footer-associations .footer-label { font-size: clamp(1.2rem, 2.2vw, 1.9rem) !important; }
 .footer-institutions {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem 1rem;
   padding: 0;
-  margin: 1.35rem 0 0;
+  margin: 0;
   list-style: none;
+}
+.footer-group-title {
+  margin: 0 0 .75rem;
+  color: var(--gold);
+  font: 700 .9rem/1.3 var(--sans);
+  letter-spacing: .09em;
+  text-transform: uppercase;
 }
 .footer-logo {
   display: flex;
   align-items: center;
   justify-content: center;
   height: 116px;
+  padding: 12px;
   border-radius: 12px;
   background: #fff8ed;
 }
-.footer-logo img { width: auto; max-width: 94%; height: var(--logo-height, 82px); object-fit: contain; }
-.footer-logo--cutn { --logo-height: 102px; }
-/* Offset the different amounts of blank canvas supplied with these logos. */
-.footer-logo--bhu {
-  --logo-height: 95px;
+.footer-logo--pair {
   display: grid;
-  grid-template-columns: minmax(0, 127px) minmax(0, 89px);
-  gap: clamp(4px, 1vw, 12px);
-  padding-inline: 8px;
+  grid-template-columns: minmax(0, 100px) minmax(0, 125px);
+  gap: clamp(8px, 2vw, 24px);
 }
-.footer-logo--bhu img { width: 100%; max-width: 100%; }
-.footer-logo--bhu .footer-logo-artwork { mix-blend-mode: multiply; }
-.footer-logo--mandi { --logo-height: 104px; }
-.footer-institution-link { display: block; color: inherit; text-decoration: none; cursor: pointer; }
-.footer-institution-link:hover strong { text-decoration: underline; text-underline-offset: .2em; }
-.footer-institution-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 12px; }
-.footer-institutions strong, .footer-institutions span { display: block; margin-top: .45rem; }
-.footer-institutions strong { font-size: clamp(.95rem, 1.7vw, 1.45rem); font-weight: 600; }
-.footer-institutions span { font-size: clamp(.85rem, 1.4vw, 1.2rem); }
+.footer-logo--pair img { width: 100%; height: 88px; object-fit: contain; }
+.footer-logo--pair img:last-child { height: 96px; }
+.footer-association-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+.footer-association-pair img { width: min(100%, 100px); height: 88px; object-fit: contain; }
+.footer-association-pair .footer-mandi-logo { width: min(100%, 115px); height: 92px; }
+.footer-association-pair .footer-cutn-logo { height: 98px; }
+.footer-cutn-caption-nowrap { white-space: nowrap; }
+.footer-logo-artwork { mix-blend-mode: multiply; }
+.footer-logo--sponsor img { width: min(100%, 300px); height: auto; }
+.footer .footer-institutions p {
+  margin: .6rem 0 0;
+  color: inherit;
+  font-size: clamp(.88rem, 1.15vw, 1rem);
+  line-height: 1.4;
+}
+.footer-institutions a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.footer-institutions a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .footer .footer-bottom { border-color: #936e80; padding-block: 1.7rem; font-size: clamp(.85rem, 1.4vw, 1.2rem); }
+.footer-credit {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3rem .4rem;
+  font-size: .75rem;
+}
+.footer-credit img { display: block; width: 68px; height: auto; }
+.footer-credit a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 @media (max-width: 520px) {
   .footer .footer-top, .footer-institutions { grid-template-columns: 1fr; }
   .footer .footer-bottom { flex-direction: row; flex-wrap: wrap; }
@@ -805,7 +814,7 @@ body { background: var(--paper); }
 }
 
 .commemoration-intro h2 {
-  font-size: clamp(1.9rem, 3.15vw, 3.25rem);
+  font-size: clamp(1.55rem, 2.45vw, 2.55rem);
   margin: 0;
   text-wrap: balance;
 }
